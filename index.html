@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Antigravity Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons for premium look -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="calculator-container" id="calculator">
+    
+    <!-- Header Controls -->
+    <header class="calculator-header">
+      <div class="brand">
+        <i data-lucide="sparkles"></i>
+        <span>Antigravity</span>
+      </div>
+      <div class="controls-group">
+        <!-- Science Mode Toggle -->
+        <button class="icon-btn" id="toggle-sci" title="공학용 계산기">
+          <i data-lucide="binary"></i>
+        </button>
+        <!-- History Toggle -->
+        <button class="icon-btn" id="toggle-history" title="계산 기록">
+          <i data-lucide="history"></i>
+        </button>
+        <!-- Theme Toggle -->
+        <button class="icon-btn" id="toggle-theme" title="테마 변경">
+          <i data-lucide="moon" id="theme-icon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Output Display -->
+    <section class="calculator-display" aria-label="계산기 화면">
+      <div class="expression-preview" id="expression-preview"></div>
+      <div class="current-input" id="current-input">0</div>
+    </section>
+
+    <!-- Wrapper for Panels (Basic & Scientific) -->
+    <div class="panels-wrapper">
+      
+      <!-- Scientific Keys (Slide-out panel) -->
+      <section class="panel sci-panel" id="sci-panel" aria-label="공학용 버튼 패널">
+        <div class="scientific-grid">
+          <button class="calc-btn btn-function" data-action="sin">sin</button>
+          <button class="calc-btn btn-function" data-action="cos">cos</button>
+          <button class="calc-btn btn-function" data-action="tan">tan</button>
+          <button class="calc-btn btn-function" data-action="deg-rad" id="deg-rad-btn">DEG</button>
+          
+          <button class="calc-btn btn-function" data-action="ln">ln</button>
+          <button class="calc-btn btn-function" data-action="log">log</button>
+          <button class="calc-btn btn-function" data-action="fact">x!</button>
+          <button class="calc-btn btn-function" data-action="power">^</button>
+          
+          <button class="calc-btn btn-function" data-action="sqrt">√</button>
+          <button class="calc-btn btn-function" data-action="pi">π</button>
+          <button class="calc-btn btn-function" data-action="e">e</button>
+          <button class="calc-btn btn-function" data-action="inverse">1/x</button>
+
+          <button class="calc-btn btn-function" data-action="open-paren">(</button>
+          <button class="calc-btn btn-function" data-action="close-paren">)</button>
+          <button class="calc-btn btn-function" data-action="abs">|x|</button>
+          <button class="calc-btn btn-function" data-action="mod">mod</button>
+        </div>
+      </section>
+
+      <!-- Basic Keys (Default panel) -->
+      <section class="panel basic-panel" aria-label="기본 버튼 패널">
+        <div class="button-grid">
+          <!-- Row 1 -->
+          <button class="calc-btn btn-function" data-action="clear">AC</button>
+          <button class="calc-btn btn-function" data-action="backspace">
+            <i data-lucide="delete"></i>
+          </button>
+          <button class="calc-btn btn-function" data-action="percent">%</button>
+          <button class="calc-btn btn-operator" data-action="divide">÷</button>
+          
+          <!-- Row 2 -->
+          <button class="calc-btn btn-number">7</button>
+          <button class="calc-btn btn-number">8</button>
+          <button class="calc-btn btn-number">9</button>
+          <button class="calc-btn btn-operator" data-action="multiply">×</button>
+          
+          <!-- Row 3 -->
+          <button class="calc-btn btn-number">4</button>
+          <button class="calc-btn btn-number">5</button>
+          <button class="calc-btn btn-number">6</button>
+          <button class="calc-btn btn-operator" data-action="subtract">−</button>
+          
+          <!-- Row 4 -->
+          <button class="calc-btn btn-number">1</button>
+          <button class="calc-btn btn-number">2</button>
+          <button class="calc-btn btn-number">3</button>
+          <button class="calc-btn btn-operator" data-action="add">+</button>
+          
+          <!-- Row 5 -->
+          <button class="calc-btn btn-number span-2">0</button>
+          <button class="calc-btn btn-number" data-action="decimal">.</button>
+          <button class="calc-btn btn-equal" data-action="calculate">=</button>
+        </div>
+      </section>
+      
+    </div>
+
+    <!-- History Slide-over panel -->
+    <aside class="history-panel" id="history-panel" aria-label="계산 기록 패널">
+      <div class="history-header">
+        <h3>계산 기록</h3>
+        <button class="clear-history-btn" id="clear-history">모두 지우기</button>
+      </div>
+      <div class="history-list" id="history-list">
+        <!-- History items loaded dynamically -->
+        <div class="empty-history">기록이 없습니다.</div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
